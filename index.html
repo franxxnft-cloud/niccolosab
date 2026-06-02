@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nicole — Digital Marketer & Copywriter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F5F0E8;
+    --ink: #0E0E0D;
+    --ink-soft: #3A3A36;
+    --ink-muted: #7A7A72;
+    --accent: #C8522A;
+    --accent-light: #F0E0D8;
+    --border: rgba(14,14,13,0.12);
+    --surface: #FFFFFF;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 1.25rem 3rem;
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--cream);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(8px);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 13px; font-weight: 400; letter-spacing: 0.04em;
+    color: var(--ink-muted); text-decoration: none; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 0 3rem;
+    padding-top: 80px;
+    gap: 4rem;
+  }
+  .hero-left { padding-right: 2rem; }
+  .hero-tag {
+    display: inline-block;
+    font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent); border: 1px solid var(--accent);
+    padding: 5px 14px; border-radius: 2px;
+    margin-bottom: 2rem;
+    opacity: 0; animation: fadeUp 0.6s 0.1s forwards;
+  }
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 7vw, 6rem);
+    font-weight: 700; line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+    opacity: 0; animation: fadeUp 0.6s 0.2s forwards;
+  }
+  .hero-name em {
+    font-style: italic; color: var(--accent);
+  }
+  .hero-title {
+    font-size: 14px; font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 2rem;
+    opacity: 0; animation: fadeUp 0.6s 0.3s forwards;
+  }
+  .hero-bio {
+    font-size: 17px; font-weight: 300; line-height: 1.75;
+    color: var(--ink-soft);
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+    opacity: 0; animation: fadeUp 0.6s 0.4s forwards;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 13px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase;
+    color: var(--surface);
+    background: var(--ink);
+    padding: 14px 28px; border-radius: 2px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+    opacity: 0; animation: fadeUp 0.6s 0.5s forwards;
+  }
+  .hero-cta:hover { background: var(--accent); transform: translateY(-1px); }
+  .hero-cta svg { width: 14px; height: 14px; }
+
+  .hero-right {
+    position: relative;
+    opacity: 0; animation: fadeIn 0.8s 0.4s forwards;
+  }
+  .hero-stat-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2.5rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+  }
+  .hero-stat { }
+  .hero-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem; font-weight: 700; line-height: 1;
+    color: var(--ink);
+  }
+  .hero-stat-num span { font-size: 1.5rem; color: var(--accent); }
+  .hero-stat-label {
+    font-size: 12px; font-weight: 400; letter-spacing: 0.04em; text-transform: uppercase;
+    color: var(--ink-muted); margin-top: 6px;
+  }
+  .hero-stat-divider {
+    grid-column: 1 / -1;
+    border: none; border-top: 1px solid var(--border);
+    margin: 0;
+  }
+  .hero-note {
+    grid-column: 1 / -1;
+    font-size: 13px; font-style: italic; color: var(--ink-muted); line-height: 1.6;
+    font-family: 'Playfair Display', serif;
+  }
+
+  /* SECTIONS */
+  section { padding: 5rem 3rem; }
+  .section-header {
+    display: flex; align-items: baseline; gap: 1.5rem;
+    margin-bottom: 3rem;
+    border-bottom: 1px solid var(--border); padding-bottom: 1rem;
+  }
+  .section-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.85rem; font-style: italic; color: var(--accent);
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700;
+    color: var(--ink);
+  }
+
+  /* SKILLS */
+  .skills-section { background: var(--ink); }
+  .skills-section .section-title { color: var(--cream); }
+  .skills-section .section-num { color: var(--accent); }
+  .skills-section .section-header { border-bottom-color: rgba(255,255,255,0.1); }
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px; background: rgba(255,255,255,0.08); }
+  .skill-card {
+    background: var(--ink);
+    padding: 2rem;
+    transition: background 0.2s;
+  }
+  .skill-card:hover { background: #1a1a18; }
+  .skill-icon {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--accent); display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.25rem;
+  }
+  .skill-icon svg { width: 18px; height: 18px; stroke: white; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .skill-name {
+    font-size: 15px; font-weight: 500; color: var(--cream);
+    margin-bottom: 0.5rem;
+  }
+  .skill-desc { font-size: 13px; color: rgba(245,240,232,0.5); line-height: 1.6; }
+
+  /* POSTS */
+  .posts-section { background: var(--cream); }
+  .posts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .post-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.5rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: default;
+  }
+  .post-card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,0.08); }
+  .post-header { display: flex; align-items: center; gap: 10px; margin-bottom: 1rem; }
+  .post-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--accent-light);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 14px; font-weight: 700; color: var(--accent);
+  }
+  .post-user { }
+  .post-handle { font-size: 13px; font-weight: 500; color: var(--ink); }
+  .post-date { font-size: 11px; color: var(--ink-muted); margin-top: 1px; }
+  .post-body {
+    font-size: 14px; color: var(--ink-soft); line-height: 1.65;
+    margin-bottom: 1.25rem;
+    border-left: 2px solid var(--accent); padding-left: 0.85rem;
+  }
+  .post-metrics { display: flex; gap: 1.25rem; }
+  .post-metric { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--ink-muted); }
+  .post-metric svg { width: 13px; height: 13px; stroke: var(--ink-muted); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* PROJECTS */
+  .projects-section { background: var(--accent-light); }
+  .projects-grid { display: grid; gap: 1.5rem; }
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2rem;
+    display: grid; grid-template-columns: auto 1fr;
+    gap: 1.5rem; align-items: start;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .project-card:hover { transform: translateX(4px); }
+  .project-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem; font-weight: 700; font-style: italic;
+    color: var(--accent); line-height: 1; opacity: 0.4;
+    min-width: 48px;
+  }
+  .project-body { }
+  .project-type {
+    font-size: 10px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 6px;
+  }
+  .project-name { font-size: 17px; font-weight: 500; color: var(--ink); margin-bottom: 6px; }
+  .project-desc { font-size: 14px; color: var(--ink-muted); line-height: 1.65; }
+
+  /* CONTACT */
+  .contact-section {
+    background: var(--ink);
+    text-align: center;
+    padding: 6rem 3rem;
+  }
+  .contact-eyebrow {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 1.5rem;
+  }
+  .contact-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 700;
+    color: var(--cream); line-height: 1.15;
+    margin-bottom: 1.5rem;
+  }
+  .contact-headline em { font-style: italic; color: var(--accent); }
+  .contact-sub {
+    font-size: 16px; font-weight: 300; color: rgba(245,240,232,0.6);
+    max-width: 420px; margin: 0 auto 3rem; line-height: 1.7;
+  }
+  .contact-links { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .contact-link {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase;
+    text-decoration: none;
+    padding: 13px 24px; border-radius: 2px;
+    transition: all 0.2s;
+  }
+  .contact-link.primary {
+    background: var(--accent); color: var(--surface);
+  }
+  .contact-link.primary:hover { background: #d4623a; }
+  .contact-link.secondary {
+    background: transparent; color: var(--cream);
+    border: 1px solid rgba(245,240,232,0.25);
+  }
+  .contact-link.secondary:hover { border-color: var(--cream); }
+  .contact-link svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding: 1.5rem 3rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700;
+    color: rgba(245,240,232,0.4); text-decoration: none;
+  }
+  .footer-note { font-size: 12px; color: rgba(245,240,232,0.25); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: auto; padding: 6rem 1.5rem 3rem; gap: 3rem; }
+    .hero-left { padding-right: 0; }
+    section { padding: 3.5rem 1.5rem; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .posts-grid { grid-template-columns: 1fr; }
+    .contact-section { padding: 4rem 1.5rem; }
+    footer { padding: 1.25rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">Nicole.</a>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#posts">Work</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Available for part-time contracts</div>
+    <h1 class="hero-name">Nicole<em>.</em></h1>
+    <div class="hero-title">Digital Marketer · Copywriter · Content Creator</div>
+    <p class="hero-bio">I grow audiences organically — through sharp copy, video & photo content, and community-first strategy. Specializing in X and Web3, I've built brands without a single dollar in ad spend.</p>
+    <a href="#contact" class="hero-cta">
+      Let's work together
+      <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+  <div class="hero-right">
+    <div class="hero-stat-block">
+      <div class="hero-stat">
+        <div class="hero-stat-num">50<span>K</span></div>
+        <div class="hero-stat-label">Impressions earned</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">14<span>d</span></div>
+        <div class="hero-stat-label">Days to achieve it</div>
+      </div>
+      <hr class="hero-stat-divider">
+      <div class="hero-stat">
+        <div class="hero-stat-num">0<span>$</span></div>
+        <div class="hero-stat-label">Ad spend</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">3<span>+</span></div>
+        <div class="hero-stat-label">Web3 projects</div>
+      </div>
+      <hr class="hero-stat-divider">
+      <p class="hero-note">"Attention is earned, not bought — and I know how to earn it."</p>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills-section" id="skills">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2 class="section-title">What I bring</h2>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <div class="skill-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      </div>
+      <div class="skill-name">X Copywriting</div>
+      <div class="skill-desc">Hooks, threads, and replies built natively for X — written to stop the scroll and drive real engagement, not just impressions.</div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">
+        <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+      </div>
+      <div class="skill-name">Organic growth</div>
+      <div class="skill-desc">Posting cadence, creator engagement, and community-building strategies that grow accounts without touching the ad budget.</div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">
+        <svg viewBox="0 0 24 24"><path d="M15 10l4.553-2.069A1 1 0 0121 8.868V15.13a1 1 0 01-1.447.9L15 14M3 8a2 2 0 012-2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/></svg>
+      </div>
+      <div class="skill-name">Video & photo content</div>
+      <div class="skill-desc">Visual content creation across formats — I know how copy and visuals work together to create content people actually share.</div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+      </div>
+      <div class="skill-name">Web3 marketing</div>
+      <div class="skill-desc">Experience marketing to skeptical, crypto-native audiences — where community trust is the product and messaging has to earn it.</div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+      </div>
+      <div class="skill-name">Community engagement</div>
+      <div class="skill-desc">Strategic replies and quote posts that expand reach organically by inserting into the right conversations at the right time.</div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">
+        <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      </div>
+      <div class="skill-name">Fast execution</div>
+      <div class="skill-desc">I live on the platform daily — I move at X speed, spot trends early, and publish content while the window is still open.</div>
+    </div>
+  </div>
+</section>
+
+<!-- POSTS -->
+<section class="posts-section" id="posts">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Top posts on X</h2>
+  </div>
+  <div class="posts-grid">
+
+    <div class="post-card reveal">
+      <div class="post-header">
+        <div class="post-avatar">N</div>
+        <div class="post-user">
+          <div class="post-handle">@Nicole · <span style="color:var(--ink-muted);font-weight:400">Replace date</span></div>
+          <div class="post-date">Paste your real handle above</div>
+        </div>
+      </div>
+      <div class="post-body">
+        Replace this with your best performing post. Paste the actual text here — keep the voice raw, exactly how you wrote it on X.
+      </div>
+      <div class="post-metrics">
+        <span class="post-metric">
+          <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          00K views
+        </span>
+        <span class="post-metric">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+          000
+        </span>
+        <span class="post-metric">
+          <svg viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 014-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>
+          000
+        </span>
+      </div>
+    </div>
+
+    <div class="post-card reveal">
+      <div class="post-header">
+        <div class="post-avatar">N</div>
+        <div class="post-user">
+          <div class="post-handle">@Nicole · <span style="color:var(--ink-muted);font-weight:400">Replace date</span></div>
+          <div class="post-date">Paste your real handle above</div>
+        </div>
+      </div>
+      <div class="post-body">
+        Replace with your second best post — ideally a thread starter or a post that sparked conversation. Show your range.
+      </div>
+      <div class="post-metrics">
+        <span class="post-metric">
+          <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          00K views
+        </span>
+        <span class="post-metric">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+          000
+        </span>
+        <span class="post-metric">
+          <svg viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 014-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>
+          000
+        </span>
+      </div>
+    </div>
+
+    <div class="post-card reveal">
+      <div class="post-header">
+        <div class="post-avatar">N</div>
+        <div class="post-user">
+          <div class="post-handle">@Nicole · <span style="color:var(--ink-muted);font-weight:400">Replace date</span></div>
+          <div class="post-date">Paste your real handle above</div>
+        </div>
+      </div>
+      <div class="post-body">
+        Third post — great spot for something visual or a reply that blew up. Shows you engage, not just broadcast.
+      </div>
+      <div class="post-metrics">
+        <span class="post-metric">
+          <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          00K views
+        </span>
+        <span class="post-metric">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+          000
+        </span>
+        <span class="post-metric">
+          <svg viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 014-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>
+          000
+        </span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects-section" id="projects">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Projects</h2>
+  </div>
+  <div class="projects-grid">
+
+    <div class="project-card reveal">
+      <div class="project-num">01</div>
+      <div class="project-body">
+        <div class="project-type">Web3 · Marketing</div>
+        <div class="project-name">Web3 Project — Replace with real name</div>
+        <div class="project-desc">Describe your role and impact here. What did you write, what content did you create, what results did you drive? Mention community size, engagement lift, or growth metrics if you have them.</div>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-num">02</div>
+      <div class="project-body">
+        <div class="project-type">Web3 · Content</div>
+        <div class="project-name">Web3 Project — Replace with real name</div>
+        <div class="project-desc">Add a second Web3 project or any other brand/client work you've done. If you have visual content (videos, photos), briefly describe what you created and where it was used.</div>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-num">03</div>
+      <div class="project-body">
+        <div class="project-type">Personal Brand · X</div>
+        <div class="project-name">@Nicole — Personal brand on X</div>
+        <div class="project-desc">Built from zero to 50,000 impressions in 14 days through organic copywriting, daily posting, and strategic engagement with creators in the niche. Zero paid promotion — all earned through content.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-eyebrow">Open to part-time contracts</div>
+  <h2 class="contact-headline">Let's grow something<br><em>worth talking about.</em></h2>
+  <p class="contact-sub">Available for copywriting and organic growth contracts. Fast to start, serious about results.</p>
+  <div class="contact-links">
+    <a href="mailto:youremail@email.com" class="contact-link primary">
+      <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      youremail@email.com
+    </a>
+    <a href="https://x.com/yournickname" target="_blank" class="contact-link secondary">
+      <svg viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/></svg>
+      @YourHandle on X
+    </a>
+  </div>
+</section>
+
+<footer>
+  <a href="#" class="footer-logo">Nicole.</a>
+  <span class="footer-note">Digital Marketer · Copywriter · Content Creator</span>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
